@@ -1,0 +1,167 @@
+{
+  "canvas": {"w": 960, "h": 540},
+  "slides": [
+    {
+      "id": 1,
+      "title": "封面",
+      "elements": [
+        {"type": "text", "x": 0, "y": 100, "w": 960, "h": 100, "text": "Harness Engineering\n发展与业界共识和分歧", "fs": 44, "color": "#0053D4", "bold": true, "align": 2, "line_spacing": 1.25, "font": "Plus Jakarta Sans"},
+        {"type": "line", "x": 280, "y": 220, "w": 400, "h": 3, "color": "#0053D4"},
+        {"type": "text", "x": 0, "y": 240, "w": 960, "h": 80, "text": "OpenAI · Anthropic · Kimi ｜ 28 条一手来源\n模型决定上限，Harness 决定兑现率", "fs": 22, "color": "#555555", "bold": false, "align": 2, "line_spacing": 1.5},
+        {"type": "cards_1x4_info", "items": [
+          {"num": "3 家", "label": "头部\n公司路线"},
+          {"num": "6 项", "label": "业界\n共识"},
+          {"num": "4 场", "label": "核心\n分歧"},
+          {"num": "2026-07", "label": "调研\n时间"}
+        ], "start_y": 390, "brand_color": "#0053D4"}
+      ]
+    },
+    {
+      "id": 2,
+      "title": "目录",
+      "elements": [
+        {"type": "text", "x": 0, "y": 24, "w": 960, "h": 48, "text": "目  录", "fs": 40, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "card_list_wide", "items": [
+          {"num": "01", "title": "引言", "sub": "SWE-agent 控制变量实验 · 1947 驾驶舱类比"},
+          {"num": "02", "title": "定义与发展", "sub": "Harness 六组件 · Prompt → Context → Harness"},
+          {"num": "03", "title": "Anthropic", "sub": "长时交接 · Sprint Contract · Managed Agents"},
+          {"num": "04", "title": "OpenAI", "sub": "0 行手写代码 · Agent Loop · App Server"},
+          {"num": "05", "title": "Kimi / Moonshot", "sub": "K2 Thinking · 200+ 工具调用 · 训进模型"},
+          {"num": "06", "title": "业界共识", "sub": "六条跨公司一致判断"},
+          {"num": "07", "title": "业界分歧", "sub": "多 Agent · 编排 vs 内化 · 平台 vs 定制"},
+          {"num": "08", "title": "产品启示", "sub": "AI 万能解析产品线 · Harness 六组件分层"}
+        ], "start_y": 88, "item_h": 46, "gap": 2, "title_color": "#0053D4", "sub_color": "#555555"}
+      ]
+    },
+    {
+      "id": 3,
+      "title": "引言",
+      "elements": [
+        {"type": "text", "x": 0, "y": 16, "w": 960, "h": 42, "text": "一个控制变量实验", "fs": 36, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "text", "x": 40, "y": 68, "w": 420, "h": 420, "text": "SWE-agent 论文（NeurIPS 2024）\n\n■ GPT-4 锁死不动\n■ 只 redesign 模型与代码库之间的接口\n  · 受限搜索\n  · 有状态文件查看器\n  · 编辑时语法检查\n  · 上下文压缩\n\n■ SWE-bench：3.8% → 12.5%\n  当时即 SOTA\n\n■ 思路源自 1947 Fitts & Jones\n  驾驶舱人因工程\n  「别训练更好的飞行员\n   重新设计驾驶舱」", "fs": 15, "color": "#332115", "align": 0, "line_spacing": 1.2},
+        {"type": "image", "x": 490, "y": 72, "w": 430, "h": 400, "path": "images/chart_swe_bench.png"}
+      ]
+    },
+    {
+      "id": 4,
+      "title": "定义",
+      "elements": [
+        {"type": "text", "x": 0, "y": 16, "w": 960, "h": 40, "text": "什么是 Harness？", "fs": 36, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_2x3", "items": [
+          {"title": "观察接口", "desc": "模型每一步\n看到什么信息", "color": "#0053D4"},
+          {"title": "上下文管理", "desc": "稀缺注意力\n主动编排", "color": "#6366F1"},
+          {"title": "控制循环", "desc": "prompt→推理\n→工具→回喂", "color": "#2E5090"},
+          {"title": "动作/工具", "desc": "能做什么\n工具接口", "color": "#E17055"},
+          {"title": "状态存储", "desc": "任务状态\n外置工件", "color": "#3A6B2C"},
+          {"title": "验证器", "desc": "结果如何\n被验收", "color": "#660874"}
+        ], "start_y": 68},
+        {"type": "tagline_bar", "x": 40, "y": 490, "w": 880, "h": 36, "text": "类比：模型是发动机，Harness 是让发动机跑长途的整车工程", "color": "#0053D4"}
+      ]
+    },
+    {
+      "id": 5,
+      "title": "演进",
+      "elements": [
+        {"type": "text", "x": 0, "y": 16, "w": 960, "h": 40, "text": "三阶段演进", "fs": 36, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "image", "x": 40, "y": 70, "w": 420, "h": 240, "path": "images/chart_evolution.png"},
+        {"type": "text", "x": 490, "y": 70, "w": 430, "h": 240, "text": "Prompt Engineering (2022-24)\n→ 优化单次调用输入\n→ 管不了多步任务\n\nContext Engineering (2025)\n→ 优化每步看到什么\n→ 管不了执行与验证\n\nHarness Engineering (2026)\n→ 整个运行时系统\n→ 当前前沿", "fs": 16, "color": "#332115", "line_spacing": 1.25},
+        {"type": "cards_1x4_info", "items": [
+          {"num": "ReAct", "label": "推理-行动\n循环"},
+          {"num": "Reflexion", "label": "失败\n反思"},
+          {"num": "MemGPT", "label": "内存\n分页"},
+          {"num": "SWE-agent", "label": "控制\n变量"}
+        ], "start_y": 330, "brand_color": "#0053D4"},
+        {"type": "tagline_bar", "x": 40, "y": 470, "w": 880, "h": 36, "text": "动力：模型变强后，单点优化已不够用", "color": "#6366F1"}
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Anthropic",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "Anthropic：系统性最强", "fs": 34, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_2x2_four", "items": [
+          {"title": "长时 Agent 交接班", "desc": "Initializer 搭环境\n200+ 验收清单 JSON\nCoding agent 做增量\n清单只改状态不删条目", "color": "#0053D4"},
+          {"title": "Sprint Contract", "desc": "Planner / Generator / Evaluator\nPlaywright 真实用户验收\n单 Agent $9 vs Harness $200\n贵 20x 但玩法接通", "color": "#6366F1"},
+          {"title": "Harness 保质期", "desc": "补丁机制暗含假设\n模型升级后变负债\nSonnet context anxiety\n→ Opus 后砍掉重启", "color": "#2E5090"},
+          {"title": "脑手分离", "desc": "Session / Harness / Sandbox\n三接口可独立替换\nHarness 无状态可重建", "color": "#E17055"}
+        ], "start_y": 62},
+        {"type": "image", "x": 680, "y": 320, "w": 250, "h": 200, "path": "images/chart_roi.png"}
+      ]
+    },
+    {
+      "id": 7,
+      "title": "OpenAI",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "OpenAI：生产系统化", "fs": 34, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_1x3_big", "items": [
+          {"title": "0 行手写代码", "desc": "5 个月 ~100 万行\n全部由 Codex 生成\nHumans steer. Agents execute.\n品味编码为 golden principles\n后台定时巡检开重构 PR", "color": "#0053D4"},
+          {"title": "Agent Loop 解剖", "desc": "每轮 prompt 单调变长\n上下文管理是必选项\nOpenAI 官方：\nagent = harness\nItem / Turn / Thread", "color": "#6366F1"},
+          {"title": "Codex App Server", "desc": "核心收进 Codex core\nJSON-RPC 统一多端\nHarness 平台化\n深度绑仓库不可泛化", "color": "#2E5090"}
+        ], "start_y": 68}
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Kimi",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "Kimi：把 Harness 训进模型", "fs": 34, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "text", "x": 40, "y": 68, "w": 440, "h": 420, "text": "Kimi K2 Thinking（2025-11）\n\n■ 交错思考链 + 工具调用\n■ 单任务 200-300 次串行工具调用\n■ 256K 上下文 · INT4 提速 2x\n\nBenchmarks：\n  SWE-bench Verified  71.3%\n  HLE (带工具)       44.9%\n  BrowseComp         60.2%\n\nHarness 设计契约（首次写入官方文档）：\n  · 跨轮保留 reasoning_content\n  · max_tokens ≥ 16000\n  · temperature = 1.0\n\n分工转变：\n  从「外壳迁就模型」\n  →「模型对外壳提接口要求」", "fs": 15, "color": "#332115", "line_spacing": 1.15},
+        {"type": "image", "x": 500, "y": 80, "w": 420, "h": 380, "path": "images/chart_companies.png"}
+      ]
+    },
+    {
+      "id": 9,
+      "title": "共识",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "业界共识（六条）", "fs": 34, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_2x3", "items": [
+          {"title": "① 外壳首要", "desc": "可靠性决定因素\n收益可大于模型升级", "color": "#0053D4"},
+          {"title": "② 上下文稀缺", "desc": "主动管理\n非一味加长", "color": "#6366F1"},
+          {"title": "③ 状态外置", "desc": "工件而非\n对话历史", "color": "#2E5090"},
+          {"title": "④ 验证器一等", "desc": "真实用户行为\n验收", "color": "#E17055"},
+          {"title": "⑤ 先简后繁", "desc": "单 Agent 配好工具\n再谈多 Agent", "color": "#3A6B2C"},
+          {"title": "⑥ 有保质期", "desc": "随模型升级\n适应性简化", "color": "#660874"}
+        ], "start_y": 62},
+        {"type": "tagline_bar", "x": 40, "y": 490, "w": 880, "h": 36, "text": "工具格式优化 6.7%→68.3%，超过同期任何一次模型升级", "color": "#0053D4"}
+      ]
+    },
+    {
+      "id": 10,
+      "title": "分歧",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "业界分歧（四场）", "fs": 34, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_2x2_four", "items": [
+          {"title": "多 Agent 架构", "desc": "Anthropic: orchestrator-worker\n但 token 15x\nCognition: 别建 Multi-Agents\n并行吞吐 vs 上下文完整", "color": "#0053D4"},
+          {"title": "编排 vs 内化", "desc": "Anthropic: 可组合 workflow\n可控可审计\nMoonshot: 端到端 RL\n上限高不可解释", "color": "#6366F1"},
+          {"title": "平台 vs 定制", "desc": "Managed Agents / App Server\n赌接口稳定\nOpenAI 自承深度绑仓库\n长期并存", "color": "#2E5090"},
+          {"title": "归因难题", "desc": "Harness Coupling Problem\n须同时报告 Harness 配置\n否则 benchmark 不可比", "color": "#E17055"}
+        ], "start_y": 62}
+      ]
+    },
+    {
+      "id": 11,
+      "title": "启示",
+      "elements": [
+        {"type": "text", "x": 0, "y": 14, "w": 960, "h": 38, "text": "对 AI 万能解析产品线的启示", "fs": 32, "color": "#0053D4", "bold": true, "align": 2, "font": "Plus Jakarta Sans"},
+        {"type": "cards_2x3", "items": [
+          {"title": "六组件分层", "desc": "观察接口\n状态存储\n验证器", "color": "#0053D4"},
+          {"title": "POI 清单", "desc": "只许改状态\n不许删条目", "color": "#6366F1"},
+          {"title": "Bad Case 巡查", "desc": "Verification 层\n测量仪器标准", "color": "#2E5090"},
+          {"title": "固定 Harness", "desc": "引述成功率\n须说明配置", "color": "#E17055"},
+          {"title": "模型升级复核", "desc": "重试/兜底/reset\n逐条审查", "color": "#3A6B2C"},
+          {"title": "K2 适配", "desc": "保留 reasoning\n200+ 步预算", "color": "#660874"}
+        ], "start_y": 62}
+      ]
+    },
+    {
+      "id": 12,
+      "title": "结语",
+      "elements": [
+        {"type": "text", "x": 0, "y": 120, "w": 960, "h": 120, "text": "模型决定能力的天花板\nHarness 决定兑现率", "fs": 40, "color": "#0053D4", "bold": true, "align": 2, "line_spacing": 1.3, "font": "Plus Jakarta Sans"},
+        {"type": "line", "x": 300, "y": 260, "w": 360, "h": 3, "color": "#0053D4"},
+        {"type": "text", "x": 0, "y": 280, "w": 960, "h": 100, "text": "1947：别再训练更好的飞行员，重新设计驾驶舱\n2026：在 AI 身上再次应验", "fs": 24, "color": "#555555", "align": 2, "line_spacing": 1.5},
+        {"type": "text", "x": 0, "y": 420, "w": 960, "h": 40, "text": "来源：harness-engineering-final.md ｜ 28 条引用 ｜ 2026-07", "fs": 14, "color": "#888888", "align": 2}
+      ]
+    }
+  ]
+}
