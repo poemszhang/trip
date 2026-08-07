@@ -547,6 +547,17 @@ body.journal-app {
   opacity: 0.88;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .day-meal-item {
+    width: calc(100% - 72px);
+    transform: none !important;
+  }
+
+  .day-meal-swipe.is-open .day-meal-item {
+    transform: none !important;
+  }
+}
+
 .day-meal-item {
   position: relative;
   z-index: 1;

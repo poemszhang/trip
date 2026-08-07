@@ -11,6 +11,7 @@ import {
   monthCutoffDate,
   initStore,
   getStoreMode,
+  clearAllMeals,
 } from './store.js';
 import {
   startCamera,
@@ -728,12 +729,21 @@ document.addEventListener('touchstart', (e) => {
 async function bootstrap() {
   setMsg('同步中…');
   el.btnDayShoot.disabled = true;
+  const params = new URLSearchParams(location.search);
+  const shouldReset = params.get('reset') === '1';
+
   try {
     const result = await initStore();
-    setMsg(result.mode === 'cloud' ? '已连接云端' : '本地模式');
+    if (shouldReset) {
+      const removed = await clearAllMeals();
+      history.replaceState({}, '', location.pathname);
+      setMsg(removed ? `已清空 ${removed} 条测试记录` : '没有可清空的记录');
+    } else {
+      setMsg(result.mode === 'cloud' ? '已连接云端' : '本地模式');
+    }
   } catch (err) {
     console.error(err);
-    setMsg('加载失败，请刷新');
+    setMsg(shouldReset ? '清空失败，请刷新重试' : '加载失败，请刷新');
   }
   el.btnDayShoot.disabled = false;
   initAuthUi({ onRefresh: renderJournal, setMsg });

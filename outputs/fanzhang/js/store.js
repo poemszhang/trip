@@ -140,6 +140,26 @@ export async function deleteMeal(id) {
   return true;
 }
 
+export async function clearAllMeals() {
+  await waitForStore();
+  const meals = [...mealsCache];
+
+  if (storeMode === 'cloud') {
+    for (const meal of meals) {
+      await deleteCloudMeal(meal);
+    }
+    await syncFromCloud();
+  } else {
+    saveMealsLocal([]);
+    setMealsCache([]);
+  }
+
+  localStorage.removeItem(KEY);
+  localStorage.removeItem(CACHE_KEY);
+
+  return meals.length;
+}
+
 export async function addMeal(meal) {
   await waitForStore();
   const record = { id: newMealId(), ...meal };
