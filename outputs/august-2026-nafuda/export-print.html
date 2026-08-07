@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>2026年8月 日付 · PDF Export</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4 portrait; margin: 0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; font-family: "Noto Serif SC", serif; }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: #fffcf8;
+      page-break-after: always;
+      overflow: hidden;
+      position: relative;
+    }
+    .page:last-child { page-break-after: auto; }
+
+    /* --- nafuda page (from index) --- */
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      background: #fffcf8;
+      padding: 6mm 5mm 4mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .head { flex-shrink: 0; text-align: center; margin-bottom: 2mm; padding-bottom: 2mm; border-bottom: 1px solid rgba(0,0,0,.08); }
+    .head-kicker { font-family: "IBM Plex Mono", monospace; font-size: 7px; letter-spacing: 0.2em; color: #8a8480; margin: 0 0 1.5mm; }
+    .head h1 { font-size: 15px; font-weight: 600; letter-spacing: 0.32em; margin: 0; }
+    .head p { font-size: 8px; color: #8a8480; margin: 1mm 0 0; letter-spacing: 0.1em; }
+    .calendar { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 1.2mm; flex: 1; min-height: 0; grid-template-rows: repeat(7, minmax(0, 1fr)); row-gap: 1.2mm; }
+    .cell { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .cell.empty { visibility: hidden; }
+    .stamp { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .stamp img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.06)); }
+    .date-tag { position: absolute; right: 0; bottom: 0; font-family: "IBM Plex Mono", monospace; font-size: 2.6mm; font-weight: 600; line-height: 1; color: #2a2520; background: rgba(255,252,248,.9); padding: 0.8mm 1.2mm 0.6mm 1mm; border-radius: 0.5mm; }
+    .date-tag .m { font-size: 2mm; color: #8a8480; font-weight: 500; }
+    .foot { flex-shrink: 0; padding-top: 2mm; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 6px; letter-spacing: 0.12em; color: #bbb; }
+
+    /* --- feature pages --- */
+    .feature {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12mm;
+      height: 100%;
+    }
+    .feature-head {
+      text-align: center;
+      margin-bottom: 8mm;
+    }
+    .feature-head .kicker {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      color: #8a8480;
+      margin: 0 0 2mm;
+    }
+    .feature-head h2 {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      margin: 0;
+    }
+    .feature-art {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+    .feature-art img {
+      max-width: 92%;
+      max-height: 220mm;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,.08));
+    }
+    .feature-art .date-tag {
+      font-size: 5mm;
+      padding: 1.5mm 2.5mm 1.2mm 2mm;
+      right: 8mm;
+      bottom: 8mm;
+    }
+    .feature-art .date-tag .m { font-size: 3.5mm; }
+    .feature-foot {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7px;
+      letter-spacing: 0.12em;
+      color: #bbb;
+      margin-top: 6mm;
+    }
+  </style>
+</head>
+<body>
+  <div class="page"><article class="sheet">
+    <header class="head">
+      <p class="head-kicker">newspaper food collage · august 2026</p>
+      <h1>八月日付</h1>
+      <p>旧报纸撕贴 · 夏日小物 · A4 打印剪贴</p>
+    </header>
+    <div class="calendar">
+    <div class="grid">
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-01.png" alt="1日" />
+            <span class="date-tag"><span class="m">8.</span>1</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-02.png" alt="2日" />
+            <span class="date-tag"><span class="m">8.</span>2</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-03.png" alt="3日" />
+            <span class="date-tag"><span class="m">8.</span>3</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-04.png" alt="4日" />
+            <span class="date-tag"><span class="m">8.</span>4</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-05.png" alt="5日" />
+            <span class="date-tag"><span class="m">8.</span>5</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-06.png" alt="6日" />
+            <span class="date-tag"><span class="m">8.</span>6</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-07.png" alt="7日" />
+            <span class="date-tag"><span class="m">8.</span>7</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-08.png" alt="8日" />
+            <span class="date-tag"><span class="m">8.</span>8</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-09.png" alt="9日" />
+            <span class="date-tag"><span class="m">8.</span>9</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-10.png" alt="10日" />
+            <span class="date-tag"><span class="m">8.</span>10</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-11.png" alt="11日" />
+            <span class="date-tag"><span class="m">8.</span>11</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-12.png" alt="12日" />
+            <span class="date-tag"><span class="m">8.</span>12</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-13.png" alt="13日" />
+            <span class="date-tag"><span class="m">8.</span>13</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-14.png" alt="14日" />
+            <span class="date-tag"><span class="m">8.</span>14</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-15.png" alt="15日" />
+            <span class="date-tag"><span class="m">8.</span>15</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-16.png" alt="16日" />
+            <span class="date-tag"><span class="m">8.</span>16</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-17.png" alt="17日" />
+            <span class="date-tag"><span class="m">8.</span>17</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-18.png" alt="18日" />
+            <span class="date-tag"><span class="m">8.</span>18</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-19.png" alt="19日" />
+            <span class="date-tag"><span class="m">8.</span>19</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-20.png" alt="20日" />
+            <span class="date-tag"><span class="m">8.</span>20</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-21.png" alt="21日" />
+            <span class="date-tag"><span class="m">8.</span>21</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-22.png" alt="22日" />
+            <span class="date-tag"><span class="m">8.</span>22</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-23.png" alt="23日" />
+            <span class="date-tag"><span class="m">8.</span>23</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-24.png" alt="24日" />
+            <span class="date-tag"><span class="m">8.</span>24</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-25.png" alt="25日" />
+            <span class="date-tag"><span class="m">8.</span>25</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-26.png" alt="26日" />
+            <span class="date-tag"><span class="m">8.</span>26</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-27.png" alt="27日" />
+            <span class="date-tag"><span class="m">8.</span>27</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-28.png" alt="28日" />
+            <span class="date-tag"><span class="m">8.</span>28</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-29.png" alt="29日" />
+            <span class="date-tag"><span class="m">8.</span>29</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-30.png" alt="30日" />
+            <span class="date-tag"><span class="m">8.</span>30</span>
+          </div>
+        </div>
+        <div class="cell">
+          <div class="stamp">
+            <img src="assets/day-31.png" alt="31日" />
+            <span class="date-tag"><span class="m">8.</span>31</span>
+          </div>
+        </div>
+        <div class="cell empty"></div>
+        <div class="cell empty"></div>
+        <div class="cell empty"></div>
+        <div class="cell empty"></div>
+    </div>
+    </div>
+    <footer class="foot">MARGIN · 页边手帐 · newspaper-food-collage skill</footer>
+  </article></div>
+
+  <div class="page feature">
+    <header class="feature-head">
+      <p class="kicker">august 2026 · bonus</p>
+      <h2>刨冰 · 8月5日</h2>
+    </header>
+    <div class="feature-art">
+      <img src="assets/feature-kakigori.png" alt="刨冰" />
+      <span class="date-tag"><span class="m">8.</span>5</span>
+    </div>
+    <p class="feature-foot">newspaper-food-collage · 大尺寸粘贴</p>
+  </div>
+
+  <div class="page feature">
+    <header class="feature-head">
+      <p class="kicker">august 2026 · bonus</p>
+      <h2>朝颜 · 8月7日</h2>
+    </header>
+    <div class="feature-art">
+      <img src="assets/feature-morning-glory.png" alt="朝颜牵牛花" />
+      <span class="date-tag"><span class="m">8.</span>7</span>
+    </div>
+    <p class="feature-foot">newspaper-food-collage · 大尺寸粘贴</p>
+  </div>
+</body>
+</html>
