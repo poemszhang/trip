@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#dcdcd4">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>EatReceipt · 饭票</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Long+Cang&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/journal.css">
+    <link rel="stylesheet" href="./css/receipt.css">
+</head>
+<body class="journal-app">
+
+    <div class="journal-shell">
+        <header class="journal-brand">
+            <div class="brand-lockup">
+                <h1 class="brand-name">EATRECEIPT</h1>
+                <p class="brand-sub-cn">饭票</p>
+            </div>
+            <div class="auth-bar hidden" id="auth-bar">
+                <button type="button" id="btn-apple-signin" class="apple-signin-btn">
+                    <svg class="apple-signin-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
+                    <span>通过 Apple 登录</span>
+                </button>
+                <div id="auth-signed-in" class="auth-signed-in hidden">
+                    <span id="auth-label">Apple 已登录</span>
+                    <button type="button" id="btn-sign-out" class="auth-signout">退出</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="journal-scroll">
+            <section class="cal-ios" id="cal-section">
+                <div class="cal-ios-header">
+                    <div class="cal-ios-title">
+                        <h2 id="month-label" class="cal-ios-month"></h2>
+                        <button type="button" id="btn-cal-toggle" class="cal-ios-toggle" aria-expanded="true" aria-controls="cal-body" aria-label="折叠日历">
+                            <span class="cal-ios-chevron" aria-hidden="true">▾</span>
+                        </button>
+                    </div>
+                    <div class="cal-ios-nav">
+                        <button type="button" id="btn-prev-month" class="cal-ios-arrow" aria-label="上个月">‹</button>
+                        <button type="button" id="btn-next-month" class="cal-ios-arrow" aria-label="下个月">›</button>
+                    </div>
+                </div>
+                <div class="cal-body" id="cal-body">
+                    <div class="cal-weekdays" aria-hidden="true">
+                        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+                    </div>
+                    <div class="cal-grid" id="cal-grid"></div>
+                </div>
+            </section>
+
+            <section id="day-panel" class="day-panel">
+                <div class="day-panel-head">
+                    <p id="day-panel-title" class="day-panel-title">TODAY</p>
+                    <p id="day-panel-currency" class="day-panel-currency" aria-label="人民币账单">CNY</p>
+                </div>
+                <ul id="day-meal-list" class="day-meal-list"></ul>
+                <p id="day-empty" class="day-empty hidden">这一天还没有记录</p>
+            </section>
+
+            <div class="month-stats">
+                <p id="foot-entries" class="stat-row"><span class="stat-k">ENTRIES</span><span class="stat-v">0</span></p>
+                <p id="foot-total" class="stat-row stat-row--total"><span class="stat-k">总计</span><span class="stat-v">0</span></p>
+            </div>
+        </main>
+
+        <footer class="journal-dock">
+            <button type="button" id="btn-day-shoot" class="dock-btn dock-btn--primary" disabled>拍照记一笔</button>
+            <div class="dock-actions">
+                <button type="button" id="btn-print-day" class="dock-link">导出日小票</button>
+                <button type="button" id="btn-print-month" class="dock-link">导出月小票</button>
+            </div>
+            <div class="journal-foot-meta">
+                <p class="dev-credit">Made by @poems</p>
+                <p id="sys-msg" class="journal-status" aria-live="polite"></p>
+            </div>
+        </footer>
+    </div>
+
+    <input id="file-upload" type="file" accept="image/*" capture="environment" class="hidden">
+    <input id="file-album" type="file" accept="image/*" class="hidden">
+
+    <div id="camera-sheet" class="sheet hidden">
+        <div class="sheet-backdrop" id="camera-backdrop"></div>
+        <div class="sheet-panel sheet-panel--camera">
+            <div class="sheet-head">
+                <p class="sheet-title" id="camera-title">拍照记一笔</p>
+                <button type="button" id="btn-camera-close" class="sheet-close">取消</button>
+            </div>
+            <div class="camera-stage">
+                <video id="camera-video" playsinline autoplay muted></video>
+                <div class="camera-guide" aria-hidden="true"></div>
+                <p id="camera-hint" class="camera-hint">把食物放进框内，背景越干净越好</p>
+            </div>
+            <div class="camera-actions">
+                <button type="button" id="btn-camera-album" class="sheet-btn">相册</button>
+                <button type="button" id="btn-camera-shoot" class="sheet-btn sheet-btn--primary">拍照</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="upload-sheet" class="sheet hidden">
+        <div class="sheet-backdrop" id="sheet-backdrop"></div>
+        <div class="sheet-panel">
+            <p class="sheet-title">确认记录</p>
+            <div class="sheet-preview">
+                <img id="upload-preview" src="" alt="">
+            </div>
+            <div class="sheet-row sheet-row--field">
+                <label for="upload-name">名称</label>
+                <input id="upload-name" type="text" placeholder="食物名称" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+            </div>
+            <div class="sheet-row sheet-row--field">
+                <label for="upload-slot">餐次</label>
+                <select id="upload-slot" aria-label="选择早餐、午餐、晚餐或加餐"></select>
+            </div>
+            <div class="sheet-row sheet-row--field">
+                <label for="upload-price">价格</label>
+                <input id="upload-price" type="text" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done">
+            </div>
+            <p id="upload-msg" class="sheet-msg" aria-live="polite"></p>
+            <div class="sheet-actions">
+                <button type="button" id="btn-upload-cancel" class="sheet-btn">取消</button>
+                <button type="button" id="btn-upload-save" class="sheet-btn sheet-btn--primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="upload-busy" class="sheet-busy hidden">
+        <span class="sheet-spinner"></span>
+        <span id="upload-busy-text">抠图中…</span>
+    </div>
+
+    <div id="receipt-modal" class="receipt-modal hidden" role="dialog" aria-modal="true" aria-label="Expense receipt">
+        <div class="receipt-modal-backdrop" id="receipt-backdrop"></div>
+        <div class="receipt-modal-panel">
+            <div id="receipt-content" class="receipt-modal-body"></div>
+            <div class="receipt-modal-actions">
+                <button type="button" id="btn-receipt-close" class="term-btn">CLOSE</button>
+                <button type="button" id="btn-receipt-print" class="term-btn term-btn--fill">SAVE PNG</button>
+            </div>
+            <div id="screenshot-wrap" class="screenshot-wrap hidden">
+                <div class="rule rule--dashed"></div>
+                <p class="section-label">SCREENSHOT</p>
+                <img id="screenshot-img" class="screenshot-img" alt="Receipt screenshot">
+                <p class="screenshot-hint">已导出 PNG · 长按图片可保存到相册</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./js/calendar.js"></script>
+</body>
+</html>

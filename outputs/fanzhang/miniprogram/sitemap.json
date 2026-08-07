@@ -1,0 +1,9 @@
+{
+  "desc": "EatReceipt sitemap",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

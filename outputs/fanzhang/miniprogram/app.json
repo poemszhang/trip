@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "饭票 · EatReceipt",
+    "navigationBarBackgroundColor": "#efefeb",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#efefeb",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

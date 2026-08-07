@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#141414">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>EatReceipt · 饭票 · 拍照</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="terminal-bg">
+
+    <div class="device-frame">
+        <article class="receipt">
+            <div class="sprockets" aria-hidden="true"></div>
+            <div class="receipt-body">
+
+                <header class="receipt-head">
+                    <div class="meta-grid">
+                        <div class="meta-pair"><span class="meta-k">MODULE</span><span class="meta-v">CAPTURE</span></div>
+                        <div class="meta-pair meta-pair--right"><span class="meta-k">STATUS</span><span class="meta-v">STANDBY</span></div>
+                        <div class="meta-pair"><span class="meta-k">TASK</span><span class="meta-v" id="capture-subtitle">SCAN / CUTOUT</span></div>
+                        <div class="meta-pair meta-pair--right"><span class="meta-k">RETURN</span><a href="./index.html" class="meta-link">← HOME</a></div>
+                    </div>
+                    <div class="rule rule--solid"></div>
+                    <div class="title-block">
+                        <h1 class="receipt-title">饭票</h1>
+                        <p class="receipt-sub">EATRECEIPT · CAPTURE</p>
+                    </div>
+                </header>
+
+                <section class="log-section">
+                    <div class="stage">
+                        <video id="video" class="hidden" playsinline autoplay muted></video>
+                        <img id="result" class="is-cutout hidden" src="" alt="抠图结果">
+                        <div id="guide" class="guide"></div>
+                        <p id="hint" class="hint">ALIGN SUBJECT · CLEAN BG RECOMMENDED</p>
+                        <button type="button" id="btn-close-camera" class="btn-close-camera hidden">CLOSE CAM</button>
+                        <div id="busy" class="busy hidden">
+                            <span class="spinner"></span><span id="busy-text">PROCESSING…</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="card" class="log-section hidden">
+                    <div class="rule rule--dashed"></div>
+                    <p class="section-label">RECOGNITION OUTPUT</p>
+                    <div class="kv-row">
+                        <span class="kv-k">ITEM</span>
+                        <span id="food-name" class="kv-v kv-v--wrap"></span>
+                    </div>
+                    <div class="kv-row">
+                        <span class="kv-k">META</span>
+                        <span id="food-meta" class="kv-v kv-v--muted"></span>
+                    </div>
+                    <div class="kv-row">
+                        <span class="kv-k">EST_PRICE</span>
+                        <span id="food-price" class="kv-v"></span>
+                    </div>
+                    <div class="conf-wrap">
+                        <span class="kv-k">CONF</span>
+                        <div class="conf-bar"><span id="conf-fill"></span></div>
+                        <span id="conf-text" class="conf-text"></span>
+                    </div>
+                    <div id="alts" class="alts"></div>
+                </section>
+
+                <p id="msg" class="sys-msg"></p>
+
+                <div class="actions">
+                    <button type="button" id="btn-shoot" class="term-btn term-btn--fill">CAPTURE & SCAN</button>
+                    <button type="button" id="btn-pick" class="term-btn">FROM ALBUM</button>
+                    <button type="button" id="btn-open-camera" class="term-btn">LIVE VIEW</button>
+                    <button type="button" id="btn-save" class="term-btn term-btn--fill hidden">POST TO LEDGER</button>
+                    <button type="button" id="btn-again" class="term-btn hidden">RE-SCAN</button>
+                </div>
+
+                <input id="file-capture" type="file" accept="image/*" capture="environment" class="hidden">
+                <input id="file-pick" type="file" accept="image/*" class="hidden">
+
+                <footer class="receipt-foot">
+                    <div class="rule rule--solid"></div>
+                    <p class="end-mark">[ END OF CAPTURE ]</p>
+                    <div class="foot-grid">
+                        <p class="fine-print">OPTICAL INPUT SUBJECT TO AMBIENT LIGHTING. MANUAL OVERRIDE AVAILABLE AFTER SCAN.</p>
+                        <div class="barcode" aria-hidden="true"></div>
+                    </div>
+                </footer>
+
+            </div>
+        </article>
+        <p class="nav-hint"><a href="./index.html" class="nav-link">RETURN TO LEDGER →</a></p>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

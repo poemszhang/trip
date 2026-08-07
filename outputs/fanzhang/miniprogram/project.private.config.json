@@ -1,0 +1,7 @@
+{
+  "description": "本文件仅本地生效，勿提交 AppID 等私密信息",
+  "projectname": "eatreceipt-shell",
+  "setting": {
+    "compileHotReLoad": true
+  }
+}

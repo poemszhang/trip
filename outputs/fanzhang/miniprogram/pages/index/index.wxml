@@ -1,0 +1,8 @@
+<view class="shell">
+  <web-view wx:if="{{url}}" src="{{url}}" bindmessage="onWebMessage" binderror="onWebError"></web-view>
+  <view wx:else class="shell-fallback">
+    <text class="shell-title">饭票 · EatReceipt</text>
+    <text class="shell-hint">网页加载失败，请检查业务域名是否已配置</text>
+    <button class="shell-retry" bindtap="retry">重试</button>
+  </view>
+</view>

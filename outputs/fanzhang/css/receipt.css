@@ -1,0 +1,226 @@
+/* 仅用于小票预览 / 导出 —— 复古终端收据风格 */
+:root {
+  --paper: #dcdcd4;
+  --ink: #121212;
+  --muted: #5a5a54;
+  --line: rgba(18, 18, 18, 0.85);
+  --mono: "IBM Plex Mono", "Courier New", ui-monospace, monospace;
+}
+
+.receipt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+}
+
+.receipt-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+.receipt-modal-panel {
+  position: relative;
+  width: min(390px, 100%);
+  max-height: 88dvh;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 12px;
+}
+
+.receipt-modal-body .print-receipt {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  background: var(--paper);
+}
+
+.receipt-modal-body .receipt-body { padding: 8px 8px 12px 6px; }
+
+.receipt-modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+.receipt-modal .meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.receipt-modal .meta-pair { display: flex; flex-direction: column; gap: 2px; }
+.receipt-modal .meta-pair--right { text-align: right; align-items: flex-end; }
+.receipt-modal .meta-k { font-size: 9px; color: var(--muted); letter-spacing: 0.12em; }
+.receipt-modal .meta-v { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; }
+
+.receipt-modal .title-block { text-align: center; padding: 6px 0 8px; }
+.receipt-modal .receipt-title { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.28em; text-indent: 0.28em; }
+.receipt-modal .receipt-sub { margin: 4px 0 0; font-size: 9px; color: var(--muted); letter-spacing: 0.14em; }
+
+.receipt-modal .rule { height: 0; border: none; border-top: 1px solid var(--line); margin: 10px 0; }
+.receipt-modal .rule--dashed { border-top-style: dashed; }
+.receipt-modal .rule--dotted { border-top-style: dotted; opacity: 0.7; }
+
+.receipt-modal .kv-row {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+}
+
+.receipt-modal .kv-k { font-size: 9px; color: var(--muted); letter-spacing: 0.1em; }
+.receipt-modal .kv-v { font-size: 11px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.receipt-modal .kv-row--total .kv-k {
+  text-transform: none;
+  letter-spacing: 0.06em;
+}
+
+.receipt-modal .kv-row--total .kv-v { font-size: 14px; }
+
+.receipt-modal .print-table-head,
+.receipt-modal .print-row {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 10px;
+  align-items: center;
+  font-size: 10px;
+}
+
+.receipt-modal .print-table-head {
+  font-size: 8px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  padding-bottom: 6px;
+  border-bottom: 1px dotted var(--line);
+}
+
+.receipt-modal .print-table-head span:last-child,
+.receipt-modal .print-row-amt {
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-modal .print-row {
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  padding: 0;
+  border-bottom: 1px dotted rgba(18, 18, 18, 0.22);
+  overflow: hidden;
+}
+
+.receipt-modal .print-row-main {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.receipt-modal .print-thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  max-width: 48px;
+  max-height: 48px;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  background: none;
+}
+
+.receipt-modal .print-thumb--fallback {
+  width: 34px;
+  height: 34px;
+  max-width: 34px;
+  max-height: 34px;
+  margin: 0 auto;
+  opacity: 0.72;
+}
+
+.receipt-modal .print-row-text {
+  min-width: 0;
+}
+
+.receipt-modal .print-row-slot { display: block; font-size: 8px; color: var(--muted); letter-spacing: 0.08em; }
+.receipt-modal .print-row-name {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.receipt-modal .print-empty { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; margin: 8px 0; }
+
+.receipt-modal .end-mark { text-align: center; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; margin: 10px 0; }
+
+.receipt-modal .foot-grid {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  gap: 10px;
+  align-items: end;
+}
+
+.receipt-modal .fine-print {
+  margin: 0;
+  font-size: 7px;
+  line-height: 1.5;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.receipt-modal .barcode {
+  height: 36px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 2px,
+    transparent 2px 4px,
+    var(--ink) 4px 5px,
+    transparent 5px 8px,
+    var(--ink) 8px 9px,
+    transparent 9px 11px,
+    var(--ink) 11px 14px,
+    transparent 14px 16px,
+    var(--ink) 16px 17px,
+    transparent 17px 20px
+  );
+  opacity: 0.85;
+}
+
+.receipt-modal .term-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 10px 8px;
+}
+
+.receipt-modal .term-btn--fill { background: var(--ink); color: var(--paper); }
+
+.receipt-modal .screenshot-wrap { margin-top: 12px; }
+.receipt-modal .screenshot-img { display: block; width: 100%; border: 1px solid var(--line); }
+.receipt-modal .screenshot-hint { margin: 8px 0 0; font-size: 9px; color: var(--muted); text-align: center; }
+.receipt-modal .section-label { margin: 0 0 8px; font-size: 9px; color: var(--muted); letter-spacing: 0.14em; }
+
+.receipt-modal .sprockets {
+  background-image: radial-gradient(circle, var(--ink) 4px, transparent 4px);
+  background-size: 22px 22px;
+  background-position: center 6px;
+  border-right: 1px solid var(--line);
+}
+
+.hidden { display: none !important; }
