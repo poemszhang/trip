@@ -16,11 +16,15 @@
 
 ## 安装
 
-将仓库克隆到 Cursor 的个人 Skills 目录：
+仓库目前在 `trip` 的 `illustrated-roadbook-skill` 分支：
+
+https://github.com/poemszhang/trip/tree/illustrated-roadbook-skill/illustrated-roadbook-skill
+
+本机已装在 `~/.cursor/skills/illustrated-roadbook`。若要在另一台电脑安装：
 
 ```bash
-git clone https://github.com/poemszhang/illustrated-roadbook.git \
-  ~/.cursor/skills/illustrated-roadbook
+git clone -b illustrated-roadbook-skill https://github.com/poemszhang/trip.git /tmp/trip
+cp -R /tmp/trip/illustrated-roadbook-skill ~/.cursor/skills/illustrated-roadbook
 ```
 
 重新开启 Cursor 会话后即可通过自然语言自动触发。

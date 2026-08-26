@@ -7,7 +7,7 @@ description: >-
 
 # 完整带图路书
 
-仓库：https://github.com/poemszhang/illustrated-roadbook  
+仓库：https://github.com/poemszhang/trip/tree/illustrated-roadbook-skill/illustrated-roadbook-skill  
 金样目录：`/Users/zhangpeishi1/Projects/trip/outputs/london-national-day/`  
 线上：https://uk-national-day-roadbook.vercel.app
 
